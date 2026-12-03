@@ -1,0 +1,50 @@
+[
+  {
+    "id": "concert-campus-2026",
+    "title": "Concert de fin de semestre",
+    "description": "Une soirée musicale pour célébrer la fin des cours avec les artistes du campus.",
+    "date": "2026-12-18T18:30:00.000Z",
+    "category": "Culture",
+    "emoji": "🎸",
+    "isFree": false,
+    "price": 80,
+    "yesVotes": 24,
+    "noVotes": 5
+  },
+  {
+    "id": "journee-verte-2027",
+    "title": "Journée campus vert",
+    "description": "Ateliers, plantation et petites actions pour rendre notre campus plus agréable.",
+    "date": "2027-01-12T09:00:00.000Z",
+    "category": "Campus",
+    "emoji": "🌱",
+    "isFree": true,
+    "price": 0,
+    "yesVotes": 41,
+    "noVotes": 2
+  },
+  {
+    "id": "tournoi-futsal-2027",
+    "title": "Tournoi de futsal inter-filières",
+    "description": "Forme ton équipe et viens encourager les filières dans une ambiance conviviale.",
+    "date": "2027-01-20T14:00:00.000Z",
+    "category": "Sport",
+    "emoji": "⚽",
+    "isFree": true,
+    "price": 0,
+    "yesVotes": 18,
+    "noVotes": 7
+  },
+  {
+    "id": "hackathon-ideas-2027",
+    "title": "Hackathon — Des idées aux prototypes",
+    "description": "Une journée pour imaginer et construire des solutions avec des étudiants de toutes les filières.",
+    "date": "2027-02-03T08:30:00.000Z",
+    "category": "Innovation",
+    "emoji": "💡",
+    "isFree": false,
+    "price": 30,
+    "yesVotes": 32,
+    "noVotes": 4
+  }
+]

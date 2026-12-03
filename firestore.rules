@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    match /events/{eventId} {
+      allow read: if true;
+      allow create, delete: if false;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['yesVotes', 'noVotes', 'updatedAt'])
+        && (
+          (request.resource.data.yesVotes == resource.data.yesVotes + 1
+           && request.resource.data.noVotes == resource.data.noVotes
+           && getAfter(/databases/$(database)/documents/events/$(eventId)/votes/$(request.auth.uid)).data.vote == 'yes')
+          ||
+          (request.resource.data.noVotes == resource.data.noVotes + 1
+           && request.resource.data.yesVotes == resource.data.yesVotes
+           && getAfter(/databases/$(database)/documents/events/$(eventId)/votes/$(request.auth.uid)).data.vote == 'no')
+        );
+
+      match /votes/{userId} {
+        allow read: if signedIn() && request.auth.uid == userId;
+        allow create: if signedIn()
+          && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly(['eventId', 'userId', 'vote', 'createdAt'])
+          && request.resource.data.eventId == eventId
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.vote in ['yes', 'no']
+          && getAfter(/databases/$(database)/documents/events/$(eventId)).data.yesVotes
+               == get(/databases/$(database)/documents/events/$(eventId)).data.yesVotes
+                 + (request.resource.data.vote == 'yes' ? 1 : 0)
+          && getAfter(/databases/$(database)/documents/events/$(eventId)).data.noVotes
+               == get(/databases/$(database)/documents/events/$(eventId)).data.noVotes
+                 + (request.resource.data.vote == 'no' ? 1 : 0);
+        allow update, delete: if false;
+      }
+    }
+  }
+}
